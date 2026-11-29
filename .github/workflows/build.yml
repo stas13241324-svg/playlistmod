@@ -13,7 +13,8 @@ jobs:
         with:
           gradle-version: 8.10.2
       - run: gradle build
+        working-directory: playlistmod-project
       - uses: actions/upload-artifact@v4
         with:
           name: playlistmod-jar
-          path: build/libs/*.jar
+          path: playlistmod-project/build/libs/*.jar
