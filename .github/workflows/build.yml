@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -q playlistmod-project.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +14,8 @@ jobs:
         with:
           gradle-version: 8.10.2
       - run: gradle build
-        working-directory: playlistmod-project
+        working-directory: project
       - uses: actions/upload-artifact@v4
         with:
           name: playlistmod-jar
-          path: playlistmod-project/build/libs/*.jar
+          path: project/build/libs/*.jar
