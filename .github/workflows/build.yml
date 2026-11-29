@@ -9,7 +9,7 @@ jobs:
         run: |
           unzip -q playlistmod-project.zip -d project
           cd project
-          sed -i 's/import net.minecraft.client.sounds.OggAudioStream;/import com.mojang.blaze3d.audio.OggAudioStream;/' src/main/java/com/example/playlistmod/client/TrackSoundInstance.java
+          sed -i 's/OggAudioStream/JOrbisAudioStream/g' src/main/java/com/example/playlistmod/client/TrackSoundInstance.java
           mkdir -p src/main/resources/META-INF
           if [ -f src/main/templates/META-INF/neoforge.mods.toml ]; then
             mv src/main/templates/META-INF/neoforge.mods.toml src/main/resources/META-INF/
